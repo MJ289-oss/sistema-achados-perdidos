@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Achados & Perdidos do Campus</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <h1>Achados &amp; Perdidos</h1>
+      <p>Mural de objetos perdidos e encontrados no campus</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="alerta" class="alerta oculto" role="alert"></div>
+
+    <section class="card-secao">
+      <h2 id="titulo-form">Cadastrar Item</h2>
+      <form id="form-item">
+        <input type="hidden" id="item-id" />
+
+        <div class="campo">
+          <label for="descricao">Descrição do objeto *</label>
+          <input type="text" id="descricao" placeholder="Ex.: Garrafa térmica azul 500ml" required />
+        </div>
+
+        <div class="grid-2">
+          <div class="campo">
+            <label for="categoria_id">Categoria *</label>
+            <select id="categoria_id" required>
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="local_id">Local *</label>
+            <select id="local_id" required>
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="campo">
+            <label for="data">Data *</label>
+            <input type="date" id="data" required />
+          </div>
+
+          <div class="campo">
+            <label for="status">Status *</label>
+            <select id="status" required>
+              <option value="encontrado">Encontrado</option>
+              <option value="perdido">Perdido</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="contato">Contato (opcional)</label>
+          <input type="text" id="contato" placeholder="Ex.: (75) 99999-0000 ou e-mail" />
+        </div>
+
+        <div class="acoes-form">
+          <button type="submit" class="btn btn-primario" id="btn-salvar">Salvar Item</button>
+          <button type="button" class="btn btn-secundario oculto" id="btn-cancelar-edicao">Cancelar Edição</button>
+        </div>
+      </form>
+    </section>
+
+    <details class="card-secao" open>
+      <summary>Gerenciar Categorias e Locais</summary>
+      <div class="grid-2" style="margin-top: 1rem;">
+        <div>
+          <form id="form-categoria" class="campo">
+            <label for="nova-categoria">Nova Categoria</label>
+            <div class="linha-inline">
+              <input type="text" id="nova-categoria" placeholder="Ex.: Eletrônicos" required />
+              <button type="submit" class="btn btn-primario">Adicionar</button>
+            </div>
+          </form>
+          <ul id="lista-categorias" class="lista-tags"></ul>
+        </div>
+
+        <div>
+          <form id="form-local" class="campo">
+            <label for="novo-local">Novo Local</label>
+            <div class="linha-inline">
+              <input type="text" id="novo-local" placeholder="Ex.: Bloco A - Sala 102" required />
+              <button type="submit" class="btn btn-primario">Adicionar</button>
+            </div>
+          </form>
+          <ul id="lista-locais" class="lista-tags"></ul>
+        </div>
+      </div>
+    </details> 
+    
+    <section class="card-secao">
+      <h2>Mural de Itens</h2>
+      <div class="grid-2">
+        <div class="campo">
+          <label for="filtro-status">Filtrar por Status</label>
+          <select id="filtro-status">
+            <option value="">Todos</option>
+            <option value="encontrado">Encontrados</option>
+            <option value="perdido">Perdidos</option>
+            <option value="devolvido">Devolvidos</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="filtro-categoria">Filtrar por Categoria</label>
+          <select id="filtro-categoria">
+            <option value="">Todas</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="lista-itens" class="grid-cards"></div>
+    </section>
+  </main>
+
+  <dialog id="modal-devolucao" class="modal">
+    <form id="form-devolucao">
+      <h3>Registrar Devolução</h3>
+      <input type="hidden" id="devolucao-item-id" />
+
+      <div class="campo">
+        <label for="retirado_por">Retirado por (nome completo) *</label>
+        <input type="text" id="retirado_por" placeholder="Ex.: Maria Oliveira" required />
+      </div>
+
+      <div class="campo">
+        <label for="data_devolucao">Data da devolução *</label>
+        <input type="date" id="data_devolucao" required />
+      </div>
+
+      <div class="acoes-form">
+        <button type="submit" class="btn btn-sucesso">Confirmar Devolução</button>
+        <button type="button" class="btn btn-secundario" id="btn-fechar-modal">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

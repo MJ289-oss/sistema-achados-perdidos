@@ -1,0 +1,78 @@
+### Testes da API - Achados & Perdidos
+### Use com a extensao "REST Client" do VS Code (clique em "Send Request" acima de cada bloco)
+### ou copie as requisicoes para o Postman / Insomnia / Thunder Client.
+
+@base = http://localhost:3000
+
+### ---------- Saude (testa a conexao com o banco) ----------
+GET {{base}}/api/saude
+
+### ---------- CATEGORIAS ----------
+
+### Listar
+GET {{base}}/api/categorias
+
+### Buscar uma
+GET {{base}}/api/categorias/1
+
+### Criar
+POST {{base}}/api/categorias
+Content-Type: application/json
+
+{
+  "nome": "Chaves"
+}
+
+### Atualizar (troque o 6 pelo id criado)
+PUT {{base}}/api/categorias/6
+Content-Type: application/json
+
+{
+  "nome": "Chaves e cartões"
+}
+
+### Excluir (troque o 6 pelo id criado)
+DELETE {{base}}/api/categorias/6
+
+### ERRO 400 - nome vazio
+POST {{base}}/api/categorias
+Content-Type: application/json
+
+{
+  "nome": ""
+}
+
+### ERRO 404 - categoria que nao existe
+GET {{base}}/api/categorias/9999
+
+### ERRO 409 - nome duplicado (rode o POST de "Chaves" duas vezes)
+POST {{base}}/api/categorias
+Content-Type: application/json
+
+{
+  "nome": "Eletrônicos"
+}
+
+### ---------- LOCAIS ----------
+
+### Listar
+GET {{base}}/api/locais
+
+### Criar
+POST {{base}}/api/locais
+Content-Type: application/json
+
+{
+  "nome": "Auditório"
+}
+
+### Atualizar (troque o 6 pelo id criado)
+PUT {{base}}/api/locais/6
+Content-Type: application/json
+
+{
+  "nome": "Auditório Central"
+}
+
+### Excluir (troque o 6 pelo id criado)
+DELETE {{base}}/api/locais/6
